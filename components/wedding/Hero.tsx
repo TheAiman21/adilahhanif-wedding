@@ -25,18 +25,28 @@ export const Hero = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="z-10"
+        className="z-10 flex flex-col items-center"
       >
-        <p className="text-wedding-gold uppercase tracking-[0.3em] mb-6 text-sm font-medium">
+        <div className="relative w-48 h-48 mb-8 flex items-center justify-center">
+          <div className="absolute inset-0 border-2 border-wedding-gold/30 rounded-sm rotate-45" />
+          <div className="absolute inset-2 border border-wedding-gold/20 rounded-sm rotate-45" />
+          <div className="text-wedding-gold font-serif flex items-center gap-1">
+            <span className="text-6xl font-script transform -translate-y-2">A</span>
+            <span className="text-3xl font-script opacity-50">&</span>
+            <span className="text-6xl font-script transform translate-y-2">H</span>
+          </div>
+        </div>
+
+        <p className="text-wedding-gold uppercase tracking-[0.3em] mb-4 text-sm font-bold">
           {t("opening")}
         </p>
         
-        <h1 className="text-5xl md:text-7xl font-script text-wedding-gold mb-4 leading-relaxed">
-          {weddingData.couple.brideShort} <span className="text-3xl md:text-4xl">&</span> {weddingData.couple.groomShort}
-        </h1>
+        <p className="text-wedding-text tracking-[0.1em] mb-2 text-sm italic">
+          {weddingData.couple.brideShort} dan {weddingData.couple.groomShort}
+        </p>
         
-        <p className="text-wedding-text tracking-[0.2em] mb-12 text-lg">
-          {weddingData.date.day[lang].toUpperCase()}, {weddingData.date.full}
+        <p className="text-wedding-text tracking-[0.2em] mb-12 text-sm">
+          {weddingData.date.day[lang]}, {weddingData.date.full}
         </p>
 
         <Button onClick={scrollToMain} className="group">
