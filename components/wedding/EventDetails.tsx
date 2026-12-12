@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { weddingData } from "@/data/wedding";
 import { Button } from "@/components/ui/Button";
 import { MapPin, Calendar, Clock } from "lucide-react";
-import { useLanguage } from "@/lib/LanguageContext";
+import { useLanguage, TranslationKey } from "@/lib/LanguageContext";
 import Image from "next/image";
 
 export const EventDetails = () => {
@@ -40,7 +40,7 @@ export const EventDetails = () => {
                 <div key={index}>
                   <p className="text-wedding-gold font-serif text-lg">{event.time}</p>
                   <p className="text-sm text-wedding-text opacity-70">
-                    {t(event.nameKey as any)}
+                    {t(event.nameKey as TranslationKey)}
                   </p>
                 </div>
               ))}

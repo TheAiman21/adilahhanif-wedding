@@ -5,10 +5,12 @@ import { weddingData } from "@/data/wedding";
 
 type Language = "en" | "ms";
 
+export type TranslationKey = keyof typeof weddingData.translations.en;
+
 interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
-  t: (key: keyof typeof weddingData.translations.en) => string;
+  t: (key: TranslationKey) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
