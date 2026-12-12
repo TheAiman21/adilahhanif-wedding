@@ -17,7 +17,13 @@ export const ContactList = () => {
   const { t } = useLanguage();
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
 
-  const cleanPhone = (phone: string) => phone.replace(/[+\-\s]/g, "");
+  const cleanPhone = (phone: string) => {
+    const digits = phone.replace(/[^0-9]/g, "");
+
+    if (digits.startsWith("60")) return digits;
+    if (digits.startsWith("0")) return `60${digits.slice(1)}`;
+    return `60${digits}`;
+  };
 
   return (
     <section className="px-4 py-16 sm:py-20">
