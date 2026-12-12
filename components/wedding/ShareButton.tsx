@@ -4,13 +4,15 @@ import { Share2, Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { weddingData } from "@/data/wedding";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export const ShareButton = () => {
+  const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
     const shareData = {
-      title: weddingData.title,
+      title: weddingData.title[lang],
       text: `Jemputan ke Majlis Perkahwinan ${weddingData.couple.brideShort} & ${weddingData.couple.groomShort}`,
       url: window.location.href,
     };
