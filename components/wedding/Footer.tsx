@@ -18,7 +18,8 @@ export const Footer = () => {
           {t("footer")} {weddingData.parents.combined[lang]}
         </p>
         <div className="pt-3 text-[0.52rem] uppercase tracking-[0.18em] text-wedding-text/35 sm:text-[0.58rem]">
-          &copy; 2026 {weddingData.title[lang]}
+          &copy; 2026 {weddingData.title[lang]}<br />
+          Built by Aiman
         </div>
       </div>
     </footer>
