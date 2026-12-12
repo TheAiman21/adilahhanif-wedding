@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { weddingData } from "@/data/wedding";
 import { Button } from "@/components/ui/Button";
-import { MapPin, Calendar, Clock } from "lucide-react";
+import { MapPin, Calendar, Navigation } from "lucide-react";
 import { useLanguage, TranslationKey } from "@/lib/LanguageContext";
 import Image from "next/image";
 
@@ -11,86 +11,84 @@ export const EventDetails = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <section className="py-20 px-4 bg-white/50">
-      <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="space-y-8"
+    <section className="px-4 py-16 sm:py-20">
+      <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
+        <motion.article
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.25 }}
+          className="rounded-[2rem] border border-wedding-gold/15 bg-white/55 p-6 shadow-[0_20px_60px_-44px_rgba(129,106,64,0.45)] backdrop-blur-sm sm:p-8"
         >
-          <h2 className="text-4xl font-serif text-wedding-gold mb-8">{t("eventDetails")}</h2>
-          
-          <div className="flex gap-4">
-            <Calendar className="w-6 h-6 text-wedding-gold shrink-0" />
-            <div>
-              <p className="font-medium text-wedding-text uppercase tracking-wider">{t("tarikh")}</p>
-              <p className="text-xl text-wedding-gold font-serif">
+          <div className="mb-8 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-wedding-gold/15 bg-wedding-gold/[0.07]">
+              <Calendar className="h-5 w-5 text-wedding-gold" />
+            </span>
+            <h2 className="text-2xl text-wedding-gold sm:text-3xl">{t("eventDetails")}</h2>
+          </div>
+
+          <div className="space-y-6">
+            <div className="border-b border-wedding-gold/10 pb-6">
+              <p className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-wedding-text/55">{t("tarikh")}</p>
+              <p className="font-serif text-lg leading-relaxed text-wedding-gold sm:text-xl">
                 {weddingData.date.day[lang]}, {weddingData.date.dayNum} {weddingData.date.month[lang]} {weddingData.date.year}
               </p>
             </div>
-          </div>
 
-          <div className="flex gap-4">
-            <Clock className="w-6 h-6 text-wedding-gold shrink-0" />
-            <div className="space-y-4">
-              <p className="font-medium text-wedding-text uppercase tracking-wider">{t("masa")}</p>
-              {weddingData.events.map((event, index) => (
-                <div key={index}>
-                  <p className="text-wedding-gold font-serif text-lg">{event.time}</p>
-                  <p className="text-sm text-wedding-text opacity-70">
-                    {t(event.nameKey as TranslationKey)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="space-y-8"
-        >
-          <h2 className="text-4xl font-serif text-wedding-gold mb-8">{t("location")}</h2>
-          
-          <div className="flex gap-4">
-            <MapPin className="w-6 h-6 text-wedding-gold shrink-0" />
             <div>
-              <p className="font-medium text-wedding-text uppercase tracking-wider">{t("alamat")}</p>
-              <p className="text-lg text-wedding-gold font-serif leading-relaxed">
-                {weddingData.venue.name}<br />
-                {weddingData.venue.address}
-              </p>
+              <p className="mb-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-wedding-text/55">{t("masa")}</p>
+              <div className="space-y-4">
+                {weddingData.events.map((event, index) => (
+                  <div key={index} className="flex gap-4">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full border border-wedding-gold/50 bg-wedding-gold/20" />
+                    <div>
+                      <p className="font-serif text-base text-wedding-gold sm:text-lg">{event.time}</p>
+                      <p className="mt-1 text-sm text-wedding-text/65">{t(event.nameKey as TranslationKey)}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
+        </motion.article>
+
+        <motion.article
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.08 }}
+          viewport={{ once: true, amount: 0.25 }}
+          className="rounded-[2rem] border border-wedding-gold/15 bg-white/55 p-6 shadow-[0_20px_60px_-44px_rgba(129,106,64,0.45)] backdrop-blur-sm sm:p-8"
+        >
+          <div className="mb-6 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-wedding-gold/15 bg-wedding-gold/[0.07]">
+              <MapPin className="h-5 w-5 text-wedding-gold" />
+            </span>
+            <h2 className="text-2xl text-wedding-gold sm:text-3xl">{t("location")}</h2>
           </div>
 
-          <div className="flex flex-col gap-6">
-            <div className="relative aspect-[2.74/1] w-full rounded-2xl overflow-hidden border border-wedding-gold/20 shadow-sm bg-wedding-gold/5">
-              <Image 
-                src={weddingData.venue.image}
-                alt="Wedding Venue Panoramic View"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            
-            <div className="text-center">
-              <p className="text-sm text-wedding-text italic mb-6">
-                {t("navigasi")}
-              </p>
-              <Button asChild className="w-full">
-                <a href={weddingData.venue.mapLink} target="_blank" rel="noopener noreferrer">
-                  {t("lihatLokasi")}
-                </a>
-              </Button>
-            </div>
+          <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-wedding-gold/15 bg-wedding-gold/5">
+            <Image
+              src={weddingData.venue.image}
+              alt="Wedding venue"
+              fill
+              className="object-cover transition-transform duration-700 hover:scale-[1.02]"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" />
           </div>
-        </motion.div>
+
+          <p className="mb-5 text-sm leading-6 text-wedding-text/75">
+            <span className="block font-serif text-base text-wedding-gold">{weddingData.venue.name}</span>
+            {weddingData.venue.address}
+          </p>
+
+          <Button asChild className="w-full">
+            <a href={weddingData.venue.mapLink} target="_blank" rel="noopener noreferrer">
+              <Navigation className="mr-2 h-4 w-4" />
+              {t("lihatLokasi")}
+            </a>
+          </Button>
+        </motion.article>
       </div>
     </section>
   );

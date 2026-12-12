@@ -14,56 +14,61 @@ export const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center bg-wedding-bg overflow-hidden px-4 text-center">
-      {/* Soft background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-wedding-gold/5 rounded-full blur-[120px] pointer-events-none" />
-      
-      <FloralCorner className="absolute top-0 left-0 opacity-40" />
-      <FloralCorner className="absolute bottom-0 right-0 rotate-180 opacity-40" />
-      
-      <Butterfly className="absolute top-1/4 left-10 hidden md:block" />
+    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-wedding-bg px-5 py-24 text-center">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(80vw,38rem)] w-[min(80vw,38rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-wedding-gold/10" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(64vw,30rem)] w-[min(64vw,30rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-wedding-gold/[0.07]" />
+
+      <FloralCorner className="absolute left-0 top-0 scale-75 origin-top-left opacity-35 md:scale-100" />
+      <FloralCorner className="absolute bottom-0 right-0 rotate-180 scale-75 origin-bottom-right opacity-35 md:scale-100" />
+      <Butterfly className="absolute left-10 top-1/4 hidden md:block" />
       <Butterfly className="absolute bottom-1/4 right-10 hidden md:block" />
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="z-10 flex flex-col items-center"
+        transition={{ duration: 1, ease: "easeOut" }}
+        className="relative z-10 flex max-w-xl flex-col items-center"
       >
-        <div className="relative w-48 h-48 mb-8 flex items-center justify-center">
-          <div className="absolute inset-0 border-2 border-wedding-gold/30 rounded-sm rotate-45" />
-          <div className="absolute inset-2 border border-wedding-gold/20 rounded-sm rotate-45" />
-          <div className="text-wedding-gold font-serif flex items-center gap-1">
-            <span className="text-6xl font-script transform -translate-y-2">A</span>
-            <span className="text-3xl font-script opacity-50">&</span>
-            <span className="text-6xl font-script transform translate-y-2">H</span>
+        <div className="relative mb-8 flex h-40 w-40 items-center justify-center md:h-44 md:w-44">
+          <div className="absolute inset-0 rotate-45 rounded-[1.75rem] border border-wedding-gold/30" />
+          <div className="absolute inset-2 rotate-45 rounded-[1.5rem] border border-wedding-gold/20" />
+          <div className="relative flex items-center text-wedding-gold">
+            <span className="-translate-y-1 font-script text-7xl leading-none">A</span>
+            <span className="mx-1 font-script text-3xl opacity-50">&</span>
+            <span className="translate-y-1 font-script text-7xl leading-none">H</span>
           </div>
         </div>
 
-        <p className="text-wedding-gold uppercase tracking-[0.3em] mb-4 text-sm font-bold">
+        <p className="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.38em] text-wedding-gold sm:text-xs">
           {t("opening")}
         </p>
-        
-        <p className="text-wedding-text tracking-[0.1em] mb-2 text-sm italic">
-          {weddingData.couple.brideShort} dan {weddingData.couple.groomShort}
-        </p>
-        
-        <p className="text-wedding-text tracking-[0.2em] mb-12 text-sm">
-          {weddingData.date.day[lang]}, {weddingData.date.full}
-        </p>
 
-        <Button onClick={scrollToMain} className="group">
+        <h1 className="mb-5 font-script text-5xl leading-tight text-wedding-gold sm:text-6xl">
+          {weddingData.couple.brideShort}{" "}
+          <span className="text-3xl opacity-60">&</span> {weddingData.couple.groomShort}
+        </h1>
+
+        <div className="mb-9 flex items-center gap-3 text-wedding-text/80">
+          <span className="h-px w-8 bg-wedding-gold/25" />
+          <p className="font-serif text-[0.65rem] uppercase tracking-[0.18em] sm:text-xs">
+            {weddingData.date.day[lang]}, {weddingData.date.full}
+          </p>
+          <span className="h-px w-8 bg-wedding-gold/25" />
+        </div>
+
+        <Button onClick={scrollToMain} className="group min-w-48" aria-label={t("openInv")}>
           {t("openInv")}
-          <ChevronDown className="ml-2 w-4 h-4 group-hover:translate-y-1 transition-transform" />
+          <ChevronDown className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-1" />
         </Button>
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10"
+        aria-hidden="true"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-7 z-10"
       >
-        <div className="w-[1px] h-12 bg-wedding-gold/30 mx-auto" />
+        <div className="mx-auto h-10 w-px bg-gradient-to-b from-wedding-gold/50 to-transparent" />
       </motion.div>
     </section>
   );

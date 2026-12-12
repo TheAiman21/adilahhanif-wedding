@@ -10,26 +10,26 @@ import { FloralDivider } from "@/components/wedding/FloralDecor";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-wedding-bg font-sans selection:bg-wedding-gold/20 selection:text-wedding-gold">
-      <Hero />
-      <FloralDivider />
-      <Invitation />
-      <FloralDivider />
-      <EventDetails />
-      <FloralDivider />
-      <Countdown />
-      <FloralDivider />
-      <ContactList />
-      <Footer />
-      
-      {/* Floating Elements */}
+    <main className="relative min-h-screen overflow-hidden bg-wedding-bg font-sans selection:bg-wedding-gold/20 selection:text-wedding-gold">
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.018]">
+        <div className="h-full w-full bg-[url('/botanical-pattern.svg')] bg-repeat" />
+      </div>
+
+      <div className="relative z-10">
+        <Hero />
+        <FloralDivider />
+        <Invitation />
+        <FloralDivider />
+        <EventDetails />
+        <FloralDivider />
+        <Countdown />
+        <FloralDivider />
+        <ContactList />
+        <Footer />
+      </div>
+
       <LanguageSwitcher />
       <ShareButton />
-      
-      {/* Global Background Decorations */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.03]">
-        <div className="absolute top-0 left-0 w-full h-full bg-[url('/botanical-pattern.svg')] bg-repeat opacity-10" />
-      </div>
     </main>
   );
 }

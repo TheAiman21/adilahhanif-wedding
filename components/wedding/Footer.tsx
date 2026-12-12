@@ -7,15 +7,17 @@ export const Footer = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <footer className="py-12 px-4 bg-wedding-bg text-center border-t border-wedding-gold/10">
-      <div className="max-w-4xl mx-auto space-y-4">
-        <p className="font-script text-2xl text-wedding-gold">
-          {weddingData.couple.brideShort} & {weddingData.couple.groomShort}
+    <footer className="border-t border-wedding-gold/10 px-4 py-10 text-center">
+      <div className="mx-auto max-w-4xl space-y-4">
+        <div className="mx-auto mb-5 h-px w-16 bg-wedding-gold/25" />
+        <p className="font-script text-3xl text-wedding-gold">
+          {weddingData.couple.brideShort}{" "}
+          <span className="text-xl opacity-50">&</span> {weddingData.couple.groomShort}
         </p>
-        <p className="text-sm text-wedding-text opacity-70 tracking-widest uppercase">
+        <p className="text-[0.58rem] uppercase leading-5 tracking-[0.16em] text-wedding-text/55 sm:text-[0.65rem]">
           {t("footer")} {weddingData.parents.combined[lang]}
         </p>
-        <div className="pt-8 text-[10px] text-wedding-text opacity-40 uppercase tracking-[0.2em]">
+        <div className="pt-3 text-[0.52rem] uppercase tracking-[0.18em] text-wedding-text/35 sm:text-[0.58rem]">
           &copy; 2026 {weddingData.title[lang]}
         </div>
       </div>

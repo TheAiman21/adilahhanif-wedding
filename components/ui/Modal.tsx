@@ -34,31 +34,35 @@ export const Modal = ({ isOpen, onClose, title, children }: ModalProps) => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-3 sm:items-center sm:p-6">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#2f2e29]/45 backdrop-blur-md"
           />
           <motion.div
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 100 }}
+            role="dialog"
+            aria-modal="true"
+            initial={{ opacity: 0, y: 80, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 60, scale: 0.98 }}
+            transition={{ type: "spring", damping: 28, stiffness: 260 }}
             ref={modalRef}
             className={cn(
-              "relative w-full max-w-md bg-wedding-bg rounded-t-3xl sm:rounded-3xl p-6 shadow-xl border border-wedding-gold/20",
+              "relative w-full max-w-md rounded-t-[2rem] border border-wedding-gold/20 bg-wedding-bg p-6 pb-8 shadow-[0_24px_80px_-24px_rgba(61,53,35,0.35)] sm:rounded-[2rem] sm:p-8",
               "focus:outline-none"
             )}
           >
-            <div className="flex items-center justify-between mb-4">
+            <div className="mb-6 flex items-center justify-between gap-4">
               <h3 className="text-xl font-serif text-wedding-gold">{title}</h3>
               <button
+                aria-label="Close"
                 onClick={onClose}
-                className="p-2 hover:bg-wedding-gold/10 rounded-full transition-colors"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-wedding-gold/10 bg-white/50 transition-colors hover:bg-wedding-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-gold/60"
               >
-                <X className="w-5 h-5 text-wedding-text" />
+                <X className="h-5 w-5 text-wedding-text" />
               </button>
             </div>
             {children}
