@@ -3,8 +3,11 @@
 import { motion } from "framer-motion";
 import { weddingData } from "@/data/wedding";
 import { GoldFrame } from "./FloralDecor";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export const Invitation = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="invitation" className="py-20 px-4 bg-wedding-bg">
       <div className="max-w-3xl mx-auto">
@@ -29,12 +32,12 @@ export const Invitation = () => {
             </div>
 
             <p className="text-wedding-text mb-8 leading-loose">
-              Dengan penuh kesyukuran menjemput,<br />
-              Dato&apos; / Datin / Tuan / Puan / Encik / Cik
+              {t("inviteLine1")}<br />
+              {t("inviteLine2")}
             </p>
 
             <p className="text-wedding-text mb-12 italic">
-              Ke majlis perkahwinan puteri kami
+              {t("inviteLine3")}
             </p>
 
             <h3 className="text-3xl md:text-4xl font-script text-wedding-gold mb-8">
@@ -42,7 +45,7 @@ export const Invitation = () => {
             </h3>
 
             <p className="text-wedding-text mb-8 italic">
-              Dengan pilihan hatinya
+              {t("inviteLine4")}
             </p>
 
             <h3 className="text-3xl md:text-4xl font-script text-wedding-gold mb-12">

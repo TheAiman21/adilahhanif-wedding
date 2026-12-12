@@ -3,11 +3,13 @@
 import { useState, useEffect } from "react";
 import { weddingData } from "@/data/wedding";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/LanguageContext";
 
 const TARGET_DATE = new Date("2026-12-26T09:00:00+08:00");
 const END_DATE = new Date("2026-12-26T17:00:00+08:00");
 
 export const Countdown = () => {
+  const { t, lang } = useLanguage();
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
     hours: number;
@@ -61,11 +63,11 @@ export const Countdown = () => {
         >
           <div className="mb-12">
             <h2 className="text-sm font-medium uppercase tracking-[0.3em] text-wedding-text mb-6">
-              MENGHITUNG HARI KE MAJLIS
+              {t("countdown")}
             </h2>
             <div className="flex flex-col items-center gap-4">
               <span className="text-wedding-gold font-serif text-2xl md:text-3xl tracking-widest border-y border-wedding-gold/20 py-2">
-                {weddingData.date.day.toUpperCase()} / {weddingData.date.dayNum} / {weddingData.date.month} / {weddingData.date.year}
+                {weddingData.date.day[lang].toUpperCase()} / {weddingData.date.dayNum} / {weddingData.date.month[lang]} / {weddingData.date.year}
               </span>
             </div>
           </div>
@@ -73,10 +75,10 @@ export const Countdown = () => {
           {timeLeft.status === "pending" ? (
             <div className="grid grid-cols-4 gap-4 md:gap-8">
               {[
-                { label: "Hari", value: timeLeft.days },
-                { label: "Jam", value: timeLeft.hours },
-                { label: "Minit", value: timeLeft.minutes },
-                { label: "Saat", value: timeLeft.seconds },
+                { label: t("hari"), value: timeLeft.days },
+                { label: t("jam"), value: timeLeft.hours },
+                { label: t("minit"), value: timeLeft.minutes },
+                { label: t("saat"), value: timeLeft.seconds },
               ].map((item, index) => (
                 <div key={index} className="flex flex-col items-center">
                   <div className="text-3xl md:text-5xl font-serif text-wedding-gold mb-2">
@@ -91,8 +93,8 @@ export const Countdown = () => {
           ) : (
             <div className="text-2xl md:text-3xl font-serif text-wedding-gold animate-pulse">
               {timeLeft.status === "ongoing" 
-                ? "Majlis sedang berlangsung" 
-                : "Terima kasih atas kehadiran anda"}
+                ? t("ongoing") 
+                : t("ended")}
             </div>
           )}
         </motion.div>

@@ -4,37 +4,11 @@ import { motion } from "framer-motion";
 import { weddingData } from "@/data/wedding";
 import { Button } from "@/components/ui/Button";
 import { MapPin, Calendar, Clock } from "lucide-react";
-import * as ics from 'ics';
+import { useLanguage } from "@/lib/LanguageContext";
+import Image from "next/image";
 
 export const EventDetails = () => {
-  const downloadIcs = () => {
-    const date = new Date(weddingData.date.iso);
-    const event: ics.EventAttributes = {
-      start: [date.getFullYear(), date.getMonth() + 1, date.getDate(), 9, 0],
-      duration: { hours: 8 },
-      title: weddingData.title,
-      description: `Majlis Perkahwinan ${weddingData.couple.brideShort} & ${weddingData.couple.groomShort}`,
-      location: `${weddingData.venue.name}, ${weddingData.venue.address}`,
-      url: window.location.href,
-      status: 'CONFIRMED',
-      busyStatus: 'BUSY',
-    };
-
-    ics.createEvent(event, (error, value) => {
-      if (error) {
-        console.log(error);
-        return;
-      }
-      const blob = new Blob([value], { type: 'text/calendar;charset=utf-8' });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'wedding-adilah-hanif.ics');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
-  };
+  const { t, lang } = useLanguage();
 
   return (
     <section className="py-20 px-4 bg-white/50">
@@ -46,34 +20,32 @@ export const EventDetails = () => {
           viewport={{ once: true }}
           className="space-y-8"
         >
-          <h2 className="text-4xl font-serif text-wedding-gold mb-8">Butiran Majlis</h2>
+          <h2 className="text-4xl font-serif text-wedding-gold mb-8">{t("eventDetails")}</h2>
           
           <div className="flex gap-4">
             <Calendar className="w-6 h-6 text-wedding-gold shrink-0" />
             <div>
-              <p className="font-medium text-wedding-text uppercase tracking-wider">Tarikh</p>
+              <p className="font-medium text-wedding-text uppercase tracking-wider">{t("tarikh")}</p>
               <p className="text-xl text-wedding-gold font-serif">
-                {weddingData.date.day}, {weddingData.date.dayNum} Disember {weddingData.date.year}
+                {weddingData.date.day[lang]}, {weddingData.date.dayNum} {weddingData.date.month[lang]} {weddingData.date.year}
               </p>
             </div>
           </div>
 
           <div className="flex gap-4">
             <Clock className="w-6 h-6 text-wedding-gold shrink-0" />
-            <div className="space-y-2">
-              <p className="font-medium text-wedding-text uppercase tracking-wider">Masa</p>
+            <div className="space-y-4">
+              <p className="font-medium text-wedding-text uppercase tracking-wider">{t("masa")}</p>
               {weddingData.events.map((event, index) => (
                 <div key={index}>
                   <p className="text-wedding-gold font-serif text-lg">{event.time}</p>
-                  <p className="text-sm text-wedding-text opacity-70">{event.name}</p>
+                  <p className="text-sm text-wedding-text opacity-70">
+                    {t(event.nameKey as any)}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
-
-          <Button variant="outline" onClick={downloadIcs} className="w-full sm:w-auto">
-            Tambah ke Kalendar
-          </Button>
         </motion.div>
 
         <motion.div
@@ -83,12 +55,12 @@ export const EventDetails = () => {
           viewport={{ once: true }}
           className="space-y-8"
         >
-          <h2 className="text-4xl font-serif text-wedding-gold mb-8">Lokasi</h2>
+          <h2 className="text-4xl font-serif text-wedding-gold mb-8">{t("location")}</h2>
           
           <div className="flex gap-4">
             <MapPin className="w-6 h-6 text-wedding-gold shrink-0" />
             <div>
-              <p className="font-medium text-wedding-text uppercase tracking-wider">Alamat</p>
+              <p className="font-medium text-wedding-text uppercase tracking-wider">{t("alamat")}</p>
               <p className="text-lg text-wedding-gold font-serif leading-relaxed">
                 {weddingData.venue.name}<br />
                 {weddingData.venue.address}
@@ -96,15 +68,24 @@ export const EventDetails = () => {
             </div>
           </div>
 
-          <div className="aspect-video w-full bg-wedding-gold/10 rounded-2xl flex items-center justify-center p-8 text-center border border-wedding-gold/20">
-            <div>
-              <MapPin className="w-12 h-12 text-wedding-gold mx-auto mb-4 opacity-50" />
+          <div className="flex flex-col gap-6">
+            <div className="relative aspect-[2.74/1] w-full rounded-2xl overflow-hidden border border-wedding-gold/20 shadow-sm bg-wedding-gold/5">
+              <Image 
+                src={weddingData.venue.image}
+                alt="Wedding Venue Panoramic View"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            
+            <div className="text-center">
               <p className="text-sm text-wedding-text italic mb-6">
-                Klik butang di bawah untuk navigasi menggunakan Google Maps
+                {t("navigasi")}
               </p>
-              <Button asChild>
+              <Button asChild className="w-full">
                 <a href={weddingData.venue.mapLink} target="_blank" rel="noopener noreferrer">
-                  Lihat Lokasi
+                  {t("lihatLokasi")}
                 </a>
               </Button>
             </div>

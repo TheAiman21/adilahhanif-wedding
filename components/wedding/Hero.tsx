@@ -5,8 +5,10 @@ import { weddingData } from "@/data/wedding";
 import { Button } from "@/components/ui/Button";
 import { Butterfly, FloralCorner } from "./FloralDecor";
 import { ChevronDown } from "lucide-react";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export const Hero = () => {
+  const { t, lang } = useLanguage();
   const scrollToMain = () => {
     document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -26,7 +28,7 @@ export const Hero = () => {
         className="z-10"
       >
         <p className="text-wedding-gold uppercase tracking-[0.3em] mb-6 text-sm font-medium">
-          Majlis Kesyukuran Pernikahan
+          {t("opening")}
         </p>
         
         <h1 className="text-5xl md:text-7xl font-script text-wedding-gold mb-4 leading-relaxed">
@@ -34,11 +36,11 @@ export const Hero = () => {
         </h1>
         
         <p className="text-wedding-text tracking-[0.2em] mb-12 text-lg">
-          {weddingData.date.day.toUpperCase()}, {weddingData.date.full}
+          {weddingData.date.day[lang].toUpperCase()}, {weddingData.date.full}
         </p>
 
         <Button onClick={scrollToMain} className="group">
-          Buka Jemputan
+          {t("openInv")}
           <ChevronDown className="ml-2 w-4 h-4 group-hover:translate-y-1 transition-transform" />
         </Button>
       </motion.div>

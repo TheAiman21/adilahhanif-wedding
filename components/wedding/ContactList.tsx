@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Phone, MessageCircle } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface Contact {
   name: string;
@@ -13,6 +14,7 @@ interface Contact {
 }
 
 export const ContactList = () => {
+  const { t } = useLanguage();
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
 
   const cleanPhone = (phone: string) => {
@@ -22,7 +24,7 @@ export const ContactList = () => {
   return (
     <section className="py-20 px-4 bg-white/50">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl font-serif text-wedding-gold mb-12">Hubungi Kami</h2>
+        <h2 className="text-4xl font-serif text-wedding-gold mb-12">{t("hubungi")}</h2>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {weddingData.contacts.map((contact, index) => (
@@ -44,14 +46,14 @@ export const ContactList = () => {
         <Modal
           isOpen={!!selectedContact}
           onClose={() => setSelectedContact(null)}
-          title={`Hubungi ${selectedContact?.name}`}
+          title={`${t("hubungi")} ${selectedContact?.name}`}
         >
           {selectedContact && (
             <div className="space-y-4 pt-4">
               <Button className="w-full flex items-center justify-center gap-2" asChild>
                 <a href={`tel:${cleanPhone(selectedContact.phone)}`}>
                   <Phone className="w-4 h-4" />
-                  Panggil
+                  {t("panggil")}
                 </a>
               </Button>
               <Button variant="outline" className="w-full flex items-center justify-center gap-2" asChild>
@@ -61,7 +63,7 @@ export const ContactList = () => {
                   rel="noopener noreferrer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp
+                  {t("whatsapp")}
                 </a>
               </Button>
             </div>

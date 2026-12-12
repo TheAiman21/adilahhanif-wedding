@@ -4,8 +4,8 @@ import { EventDetails } from "@/components/wedding/EventDetails";
 import { Countdown } from "@/components/wedding/Countdown";
 import { ContactList } from "@/components/wedding/ContactList";
 import { Footer } from "@/components/wedding/Footer";
-import { MusicPlayer } from "@/components/wedding/MusicPlayer";
 import { ShareButton } from "@/components/wedding/ShareButton";
+import { LanguageSwitcher } from "@/components/wedding/LanguageSwitcher";
 
 export default function Home() {
   return (
@@ -18,7 +18,7 @@ export default function Home() {
       <Footer />
       
       {/* Floating Elements */}
-      <MusicPlayer />
+      <LanguageSwitcher />
       <ShareButton />
       
       {/* Global Background Decorations */}
