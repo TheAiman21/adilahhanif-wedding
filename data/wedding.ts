@@ -25,6 +25,7 @@ export const weddingData = {
     dayNum: "26",
     month: {
       ms: "DISEMBER",
+      en: "DECEMBER",
     },
     year: "2026",
     full: "26.12.26",
@@ -32,7 +33,7 @@ export const weddingData = {
   },
   translations: {
     ms: {
-      opening: "MAJLIS KESYUKURAN PERNIKAHAN",
+      opening: "MAJLIS PERKAHWINAN",
       openInv: "Buka Jemputan",
       inviteLine1: "DENGAN PENUH KESYUKURAN MENJEMPUT,",
       inviteLine2: "DATO' / DATIN / TUAN / PUAN / ENCIK / CIK",
