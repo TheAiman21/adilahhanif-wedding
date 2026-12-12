@@ -39,8 +39,19 @@ export const GoldFrame = ({ children, className }: { children: React.ReactNode; 
   <div className={`relative p-1 ${className}`}>
     <div className="absolute inset-0 border-[1px] border-wedding-gold/30 m-2 pointer-events-none" />
     <div className="absolute inset-0 border-[3px] border-wedding-gold/10 m-1 pointer-events-none" />
-    <div className="relative bg-wedding-bg">
+    <div className="relative bg-wedding-bg shadow-[0_0_50px_rgba(184,153,90,0.05)]">
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/paper-fibers.png')] opacity-20 pointer-events-none" />
       {children}
     </div>
+  </div>
+);
+
+export const FloralDivider = ({ className }: { className?: string }) => (
+  <div className={cn("flex items-center justify-center gap-4 py-8", className)}>
+    <div className="h-[1px] w-12 md:w-24 bg-gradient-to-r from-transparent to-wedding-gold/30" />
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-wedding-gold opacity-40">
+      <path d="M20 5C20 5 22 15 32 15C22 15 20 25 20 25C20 25 18 15 8 15C18 15 20 5 20 5Z" fill="currentColor" />
+    </svg>
+    <div className="h-[1px] w-12 md:w-24 bg-gradient-to-l from-transparent to-wedding-gold/30" />
   </div>
 );

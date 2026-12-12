@@ -26,19 +26,20 @@ export const ContactList = () => {
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-4xl font-serif text-wedding-gold mb-12">{t("hubungi")}</h2>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {weddingData.contacts.map((contact, index) => (
             <motion.button
               key={index}
-              whileHover={{ y: -5 }}
+              whileHover={{ y: -8, scale: 1.02 }}
               onClick={() => setSelectedContact(contact)}
-              className="p-6 bg-wedding-bg rounded-2xl border border-wedding-gold/20 shadow-sm hover:shadow-md transition-all group"
+              className="p-8 bg-wedding-bg rounded-3xl border border-wedding-gold/20 shadow-[0_10px_30px_-15px_rgba(184,153,90,0.1)] hover:shadow-[0_20px_40px_-20px_rgba(184,153,90,0.2)] transition-all group relative overflow-hidden"
             >
-              <div className="w-12 h-12 rounded-full bg-wedding-gold/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-wedding-gold/20 transition-colors">
-                <Phone className="w-5 h-5 text-wedding-gold" />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-wedding-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="w-14 h-14 rounded-full bg-wedding-gold/5 flex items-center justify-center mx-auto mb-4 group-hover:bg-wedding-gold/10 transition-colors border border-wedding-gold/10">
+                <Phone className="w-6 h-6 text-wedding-gold group-hover:scale-110 transition-transform" />
               </div>
-              <p className="font-serif text-wedding-gold text-lg">{contact.name}</p>
-              <p className="text-xs text-wedding-text opacity-60 mt-1">{contact.phone}</p>
+              <p className="font-serif text-wedding-gold text-lg font-bold tracking-wider">{contact.name}</p>
+              <p className="text-[10px] text-wedding-text opacity-50 mt-2 uppercase tracking-widest">{contact.phone}</p>
             </motion.button>
           ))}
         </div>

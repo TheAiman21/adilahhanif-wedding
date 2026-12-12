@@ -6,14 +6,19 @@ import { ContactList } from "@/components/wedding/ContactList";
 import { Footer } from "@/components/wedding/Footer";
 import { ShareButton } from "@/components/wedding/ShareButton";
 import { LanguageSwitcher } from "@/components/wedding/LanguageSwitcher";
+import { FloralDivider } from "@/components/wedding/FloralDecor";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-wedding-bg font-sans selection:bg-wedding-gold/20 selection:text-wedding-gold">
       <Hero />
+      <FloralDivider />
       <Invitation />
+      <FloralDivider />
       <EventDetails />
+      <FloralDivider />
       <Countdown />
+      <FloralDivider />
       <ContactList />
       <Footer />
       

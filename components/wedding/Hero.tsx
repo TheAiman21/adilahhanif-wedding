@@ -15,8 +15,11 @@ export const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center bg-wedding-bg overflow-hidden px-4 text-center">
-      <FloralCorner className="absolute top-0 left-0" />
-      <FloralCorner className="absolute bottom-0 right-0 rotate-180" />
+      {/* Soft background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-wedding-gold/5 rounded-full blur-[120px] pointer-events-none" />
+      
+      <FloralCorner className="absolute top-0 left-0 opacity-40" />
+      <FloralCorner className="absolute bottom-0 right-0 rotate-180 opacity-40" />
       
       <Butterfly className="absolute top-1/4 left-10 hidden md:block" />
       <Butterfly className="absolute bottom-1/4 right-10 hidden md:block" />
