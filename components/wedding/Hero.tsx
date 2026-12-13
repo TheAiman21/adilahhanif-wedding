@@ -9,6 +9,11 @@ import { useLanguage } from "@/lib/LanguageContext";
 
 export const Hero = () => {
   const { t, lang } = useLanguage();
+  const brideInitial = weddingData.couple.brideShort.charAt(0).toUpperCase();
+  const groomInitial = weddingData.couple.groomShort.charAt(0).toUpperCase();
+  const brideName = weddingData.couple.brideShort.charAt(0).toUpperCase() + weddingData.couple.brideShort.slice(1);
+  const groomName = weddingData.couple.groomShort.charAt(0).toUpperCase() + weddingData.couple.groomShort.slice(1);
+
   const scrollToMain = () => {
     document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -33,9 +38,9 @@ export const Hero = () => {
           <div className="absolute inset-0 rotate-45 rounded-[1.75rem] border border-wedding-gold/30" />
           <div className="absolute inset-2 rotate-45 rounded-[1.5rem] border border-wedding-gold/20" />
           <div className="relative flex items-center text-wedding-gold">
-            <span className="-translate-y-1 font-script text-7xl leading-none">A</span>
+            <span className="-translate-y-1 font-script text-7xl leading-none">{brideInitial}</span>
             <span className="mx-1 font-script text-3xl opacity-50">&</span>
-            <span className="translate-y-1 font-script text-7xl leading-none">H</span>
+            <span className="translate-y-1 font-script text-7xl leading-none">{groomInitial}</span>
           </div>
         </div>
 
@@ -44,8 +49,8 @@ export const Hero = () => {
         </p>
 
         <h1 className="mb-5 font-script text-5xl leading-tight text-wedding-gold sm:text-6xl">
-          {weddingData.couple.brideShort}{" "}
-          <span className="text-3xl opacity-60">&</span> {weddingData.couple.groomShort}
+          {brideName}{" "}
+          <span className="text-3xl opacity-60">&</span> {groomName}
         </h1>
 
         <div className="mb-9 flex items-center gap-3 text-wedding-text/80">
