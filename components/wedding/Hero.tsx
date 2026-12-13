@@ -15,11 +15,12 @@ export const Hero = () => {
   const groomName = weddingData.couple.groomShort.charAt(0).toUpperCase() + weddingData.couple.groomShort.slice(1);
 
   const scrollToMain = () => {
+    window.dispatchEvent(new Event("wedding:play-music"));
     document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-wedding-bg px-5 py-24 text-center">
+    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-wedding-bg px-5 py-24 text-center">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(80vw,38rem)] w-[min(80vw,38rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-wedding-gold/10" />
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(64vw,30rem)] w-[min(64vw,30rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-wedding-gold/[0.07]" />
 
@@ -36,7 +37,7 @@ export const Hero = () => {
       >
         <div className="relative mb-8 flex h-40 w-40 items-center justify-center md:h-44 md:w-44">
           <div className="absolute inset-0 rotate-45 rounded-[1.75rem] border border-wedding-gold/30" />
-          <div className="absolute inset-2 rotate-45 rounded-[1.5rem] border border-wedding-gold/20" />
+          <div className="absolute inset-2 rotate-45 rounded-3xl border border-wedding-gold/20" />
           <div className="relative flex items-center text-wedding-gold">
             <span className="-translate-y-1 font-script text-7xl leading-none">{brideInitial}</span>
             <span className="mx-1 font-script text-3xl opacity-50">&</span>
@@ -73,7 +74,7 @@ export const Hero = () => {
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         className="absolute bottom-7 z-10"
       >
-        <div className="mx-auto h-10 w-px bg-gradient-to-b from-wedding-gold/50 to-transparent" />
+        <div className="mx-auto h-10 w-px bg-linear-to-b from-wedding-gold/50 to-transparent" />
       </motion.div>
     </section>
   );

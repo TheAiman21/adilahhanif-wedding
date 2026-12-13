@@ -1,6 +1,6 @@
 export const weddingData = {
   title: {
-    ms: "Majlis Perkahwinan Adilah & Hanif",
+    ms: "Majlis Kesyukuran Pernikahan Adilah & Hanif",
     en: "Wedding Celebration of Adilah & Hanif",
   },
   couple: {
@@ -103,7 +103,7 @@ export const weddingData = {
     name: "NO. 22 KAMPUNG PARIT HAJI SIRAJ,",
     address: "AYER HITAM 86100 BATU PAHAT, JOHOR",
     mapLink: "https://maps.app.goo.gl/YUgZc34SuhbEAbd66?g_st=ac",
-    image: "/venue-panoramic.png",
+    image: "/gambarrumah.jpeg",
   },
   contacts: [
     {

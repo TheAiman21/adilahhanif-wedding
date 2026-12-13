@@ -18,7 +18,7 @@ export const EventDetails = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true, amount: 0.25 }}
-          className="rounded-[2rem] border border-wedding-gold/15 bg-white/55 p-6 shadow-[0_20px_60px_-44px_rgba(129,106,64,0.45)] backdrop-blur-sm sm:p-8"
+          className="rounded-4xl border border-wedding-gold/15 bg-white/55 p-6 shadow-[0_20px_60px_-44px_rgba(129,106,64,0.45)] backdrop-blur-sm sm:p-8"
         >
           <div className="mb-8 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-wedding-gold/15 bg-wedding-gold/[0.07]">
@@ -57,7 +57,7 @@ export const EventDetails = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
           viewport={{ once: true, amount: 0.25 }}
-          className="rounded-[2rem] border border-wedding-gold/15 bg-white/55 p-6 shadow-[0_20px_60px_-44px_rgba(129,106,64,0.45)] backdrop-blur-sm sm:p-8"
+          className="rounded-4xl border border-wedding-gold/15 bg-white/55 p-6 shadow-[0_20px_60px_-44px_rgba(129,106,64,0.45)] backdrop-blur-sm sm:p-8"
         >
           <div className="mb-6 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-wedding-gold/15 bg-wedding-gold/[0.07]">
@@ -66,7 +66,7 @@ export const EventDetails = () => {
             <h2 className="text-2xl text-wedding-gold sm:text-3xl">{t("location")}</h2>
           </div>
 
-          <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-wedding-gold/15 bg-wedding-gold/5">
+          <div className="relative mb-5 aspect-4/3 w-full overflow-hidden rounded-2xl border border-wedding-gold/15 bg-wedding-gold/5">
             <Image
               src={weddingData.venue.image}
               alt="Wedding venue"
@@ -74,7 +74,7 @@ export const EventDetails = () => {
               className="object-cover transition-transform duration-700 hover:scale-[1.02]"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/25 to-transparent" />
           </div>
 
           <p className="mb-5 text-sm leading-6 text-wedding-text/75">

@@ -6,6 +6,7 @@ import { ContactList } from "@/components/wedding/ContactList";
 import { Footer } from "@/components/wedding/Footer";
 import { ShareButton } from "@/components/wedding/ShareButton";
 import { LanguageSwitcher } from "@/components/wedding/LanguageSwitcher";
+import { MusicPlayer } from "@/components/wedding/MusicPlayer";
 import { FloralDivider } from "@/components/wedding/FloralDecor";
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
 
       <LanguageSwitcher />
       <ShareButton />
+      <MusicPlayer />
     </main>
   );
 }

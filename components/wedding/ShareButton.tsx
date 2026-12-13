@@ -9,6 +9,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 export const ShareButton = () => {
   const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const [showAd, setShowAd] = useState(false);
 
   const handleShare = async () => {
     const shareData = {
@@ -56,23 +57,47 @@ export const ShareButton = () => {
         </AnimatePresence>
       </motion.button>
 
-      <motion.a
-        href="https://wa.me/60162754922?text=Hi%20Aiman%2C%20saya%20berminat%20dengan%20kad%20kahwin%20digital."
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Contact Aiman for an e-wedding card"
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.96 }}
-        className="flex min-h-11 items-center gap-2 rounded-full border border-wedding-gold/20 bg-white/90 px-3 py-2 text-wedding-gold shadow-[0_8px_30px_-18px_rgba(61,53,35,0.45)] backdrop-blur-md transition-colors hover:bg-wedding-gold hover:text-white sm:px-4"
-      >
-        <MessageCircle className="h-4 w-4 shrink-0" />
-        <span className="text-left">
-          <span className="block text-[0.55rem] font-bold uppercase leading-none tracking-[0.12em]">
-            {lang === "ms" ? "Kad Kahwin Digital" : "Digital Wedding Card"}
-          </span>
-          <span className="mt-1 block text-[0.48rem] leading-none opacity-70">016-275 4922</span>
-        </span>
-      </motion.a>
+      <div className="relative">
+        <motion.button
+          type="button"
+          onClick={() => setShowAd((current) => !current)}
+          whileTap={{ scale: 0.92 }}
+          aria-label="Digital wedding card service"
+          aria-expanded={showAd}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-wedding-gold/20 bg-white/90 text-wedding-gold shadow-[0_8px_30px_-18px_rgba(61,53,35,0.45)] backdrop-blur-md transition-colors hover:bg-wedding-gold hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-gold/50"
+        >
+          <MessageCircle className="h-5 w-5" />
+        </motion.button>
+
+        <AnimatePresence>
+          {showAd && (
+            <motion.div
+              initial={{ opacity: 0, y: -6, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.96 }}
+              className="absolute right-0 top-14 w-64 rounded-2xl border border-wedding-gold/20 bg-white/95 p-4 text-left text-wedding-text shadow-[0_18px_50px_-20px_rgba(61,53,35,0.4)] backdrop-blur-md"
+            >
+              <p className="font-serif text-base text-wedding-gold">
+                {lang === "ms" ? "Kad Kahwin Digital" : "Digital Wedding Card"}
+              </p>
+              <p className="mt-1 text-xs leading-5 opacity-70">
+                {lang === "ms"
+                  ? "Boleh tempah kad kahwin digital yang elegan dan mudah dikongsi."
+                  : "Get an elegant and easy-to-share digital wedding invitation."}
+              </p>
+              <a
+                href="https://wa.me/60162754922?text=Hi%20Aiman%2C%20saya%20berminat%20dengan%20kad%20kahwin%20digital."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-full bg-wedding-gold px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#967740]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                016-275 4922
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 };
