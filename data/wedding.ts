@@ -29,15 +29,20 @@ export const weddingData = {
     },
     year: "2026",
     full: "26.12.26",
+    // Malaysian (JAKIM) calendar; Umm al-Qura differs by a day.
+    hijri: {
+      ms: "16 REJAB 1448H",
+      en: "16 RAJAB 1448H",
+    },
     iso: "2026-12-26T09:00:00",
   },
   translations: {
     ms: {
-      opening: "MAJLIS PERKAHWINAN",
+      opening: "MAJLIS KESYUKURAN PERNIKAHAN",
       openInv: "Buka Jemputan",
       inviteLine1: "DENGAN PENUH KESYUKURAN MENJEMPUT,",
       inviteLine2: "DATO' / DATIN / TUAN / PUAN / ENCIK / CIK",
-      inviteLine3: "KE MAJLIS PERKAHWINAN PUTERI KAMI",
+      inviteLine3: "KE MAJLIS KESYUKURAN PERNIKAHAN PUTERI KAMI",
       inviteLine4: "DENGAN PILIHAN HATINYA",
       eventDetails: "Butiran Majlis",
       location: "Lokasi",

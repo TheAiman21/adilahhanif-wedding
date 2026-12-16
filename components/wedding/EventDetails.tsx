@@ -33,6 +33,9 @@ export const EventDetails = () => {
               <p className="font-serif text-lg leading-relaxed text-wedding-gold sm:text-xl">
                 {weddingData.date.day[lang]}, {weddingData.date.dayNum} {weddingData.date.month[lang]} {weddingData.date.year}
               </p>
+              <p className="mt-1 font-serif text-sm text-wedding-text/65 sm:text-base">
+                {weddingData.date.hijri[lang]}
+              </p>
             </div>
 
             <div>

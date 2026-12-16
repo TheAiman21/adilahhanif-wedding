@@ -58,6 +58,7 @@ export const Hero = () => {
           <span className="h-px w-8 bg-wedding-gold/25" />
           <p className="font-serif text-[0.65rem] uppercase tracking-[0.18em] sm:text-xs">
             {weddingData.date.day[lang]}, {weddingData.date.full}
+            <span className="mt-1.5 block">{weddingData.date.hijri[lang]}</span>
           </p>
           <span className="h-px w-8 bg-wedding-gold/25" />
         </div>

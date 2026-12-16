@@ -1,4 +1,4 @@
-# Majlis Perkahwinan Adilah & Hanif
+# Majlis Kesyukuran Pernikahan Adilah & Hanif
 
 Digital Wedding Invitation for Adilah and Hanif.
 

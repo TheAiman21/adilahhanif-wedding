@@ -14,7 +14,7 @@ export const ShareButton = () => {
   const handleShare = async () => {
     const shareData = {
       title: weddingData.title[lang],
-      text: `Jemputan ke Majlis Perkahwinan ${weddingData.couple.brideShort} & ${weddingData.couple.groomShort}`,
+      text: `Jemputan ke Majlis Kesyukuran Pernikahan ${weddingData.couple.brideShort} & ${weddingData.couple.groomShort}`,
       url: window.location.href,
     };
 
